@@ -1,12 +1,10 @@
 <?php
 $pageTitle = 'Catalogue';
 
-$pokemons = [
-    ['id' => 1, 'name' => 'Bulbizarre', 'type' => 'Plante'],
-    ['id' => 4, 'name' => 'Salamèche', 'type' => 'Feu'],
-    ['id' => 7, 'name' => 'Carapuce', 'type' => 'Eau'],
-    ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
-];
+require __DIR__ . '/src/db.php';
+require __DIR__ . '/src/pokemon.php';
+
+$pokemons = findAllPokemons(getDb());
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -15,8 +13,8 @@ require __DIR__ . '/partials/header.php';
   <?php foreach ($pokemons as $pokemon): ?>
   <li>
     <div class="card">
-      <span class="card-number">#<?= str_pad($pokemon['id'], 3, '0', STR_PAD_LEFT) ?></span>
-      <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/<?= $pokemon['id'] ?>.png" alt="" width="72" height="72">
+      <span class="card-number">#<?= $pokemon['number'] ?></span>
+      <img class="card-image" src="<?= htmlspecialchars($pokemon['image']) ?>" alt="" width="72" height="72">
       <span class="card-name"><?= htmlspecialchars($pokemon['name']) ?></span>
     </div>
   </li>
