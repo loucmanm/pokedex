@@ -9,5 +9,15 @@ services:
       - db-data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d
 
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: root
+    depends_on:
+      - db
+
 volumes:
   db-data:
