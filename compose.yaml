@@ -11,6 +11,8 @@ services:
 
   app:
     build: .
+    image: loucman/pokedex:1.0
+    platform: linux/amd64
     ports:
       - "8080:80"
     environment:
